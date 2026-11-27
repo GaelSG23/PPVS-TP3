@@ -1,0 +1,65 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "shaders",
+            "type": "process",
+            "command": "C:/VulkanSDK/1.4.363.1/Bin/glslc.exe",
+            "args": [
+                "${workspaceFolder}/shaders/shader.vert", "-o", "${workspaceFolder}/shaders/vert.spv"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "shaders-frag",
+            "type": "process",
+            "command": "C:/VulkanSDK/1.4.363.1/Bin/glslc.exe",
+            "args": [
+                "${workspaceFolder}/shaders/shader.frag", "-o", "${workspaceFolder}/shaders/frag.spv"
+            ],
+            "dependsOn": "shaders",
+            "problemMatcher": []
+        },
+        {
+            "label": "C/C++: g++.exe build active file",
+            "type": "cppbuild",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++17",
+                "-g",
+                "-Wall",
+                "${workspaceFolder}/main.cpp",
+                "-o",
+                "${workspaceFolder}/main.exe",
+                "-IC:/VulkanSDK/1.4.363.1/Include",
+                "-LC:/VulkanSDK/1.4.363.1/Lib",
+                "-lglfw3",
+                "-lvulkan-1",
+                "-lgdi32",
+                "-lcomdlg32"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "shaders-frag",
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compile shaders + main.cpp with Vulkan/GLFW"
+        },
+        {
+            "label": "run",
+            "type": "process",
+            "command": "${workspaceFolder}/main.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "C/C++: g++.exe build active file",
+            "problemMatcher": [],
+            "detail": "Build and run main.exe"
+        }
+    ]
+}
